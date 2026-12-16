@@ -5,11 +5,11 @@
 ## Live On-Chain Deployment & Verified Transactions (Onyx: onyx-1)
 - **Pure Package (/p/):** `gno.land/p/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel`
   - Deploy TX: `gWQv1nPAHCc04GZFE5Asrl7/txRE9LbDYC1E1XtQF6Q=` (Block 1907481)
-- **Firewall Realm & Native gnoweb UI (/r/):** `gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel`
+- **Firewall Realm & Native gnoweb UI (/r/):** `gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel`
   - Deploy TX: `2VD4VtxGEVClkpdD6wbBST6OQpg23cQ1CvRLxKPr4zA=` (Block 1907486)
-  - Live gnoweb Dashboard: https://onyx.testnets.gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel
-  - Live Incident & Hallucination Ledger: https://onyx.testnets.gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:incidents
-  - Live Vault #2 Inspector: https://onyx.testnets.gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:vault/2
+  - Live gnoweb Dashboard: https://onyx.testnets.gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel
+  - Live Incident & Hallucination Ledger: https://onyx.testnets.gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:incidents
+  - Live Vault #2 Inspector: https://onyx.testnets.gno.land/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:vault/2
 
 ### Verified On-Chain AI Attack & Circuit-Breaker Proof
 | Step | On-Chain Action | Sentinel Verdict | Verified TX Hash |
