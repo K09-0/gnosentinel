@@ -328,7 +328,7 @@ func Render(path string) string {
 		idStr := strings.TrimPrefix(clean, "vault/")
 		id, err := strconv.ParseInt(idStr, 10, 64)
 		if err != nil {
-			return "# 404 — Invalid Vault ID\n\nReturn to [Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel)"
+			return "# 404 — Invalid Vault ID\n\nReturn to [Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel)"
 		}
 		return renderVaultDetail(id)
 	}
@@ -353,7 +353,7 @@ func renderDashboard() string {
 	sb.WriteString("> **Capability-Safe On-Chain Guardrails for MCP Agents, Session Keys & Autonomous Treasuries on Gno.land.**  \n")
 	sb.WriteString("> Import zero-dependency policy engine in 2 lines: `import \"gno.land/p/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel\"`\n\n")
 
-	sb.WriteString("**Navigation:** [Overview Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel) · [Full Incident & Hallucination Log](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:incidents) · [Inspect Vault #1](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:vault/1)\n\n")
+	sb.WriteString("**Navigation:** [Overview Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel) · [Full Incident & Hallucination Log](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:incidents) · [Inspect Vault #1](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:vault/1)\n\n")
 
 	sb.WriteString("### Live Protocol Telemetry\n\n")
 	sb.WriteString("| Metric | On-Chain Value | Security Status |\n")
@@ -376,7 +376,7 @@ func renderDashboard() string {
 		if v.Tracker.CircuitOpen {
 			stateBadge = "**OPEN (FROZEN)**"
 		}
-		sb.WriteString("| [#" + strconv.FormatInt(v.ID, 10) + "](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:vault/" + strconv.FormatInt(v.ID, 10) + ") | " +
+		sb.WriteString("| [#" + strconv.FormatInt(v.ID, 10) + "](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:vault/" + strconv.FormatInt(v.ID, 10) + ") | " +
 			v.Name + " | `" + shortAddr(v.Agent) + "` | `" +
 			strconv.FormatInt(v.Policy.MaxSingleTxUgnot, 10) + "` | `" +
 			strconv.FormatInt(v.Policy.WindowLimitUgnot, 10) + " / " + strconv.FormatInt(v.Policy.WindowBlocks, 10) + " blk` | `" +
@@ -397,7 +397,7 @@ func renderDashboard() string {
 		for i := len(auditLog) - 1; i >= start; i-- {
 			inc := auditLog[i]
 			sb.WriteString("| `" + strconv.FormatInt(inc.ID, 10) + "` | `" +
-				strconv.FormatInt(inc.Height, 10) + "` | [#" + strconv.FormatInt(inc.VaultID, 10) + "](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:vault/" + strconv.FormatInt(inc.VaultID, 10) + ") | `" +
+				strconv.FormatInt(inc.Height, 10) + "` | [#" + strconv.FormatInt(inc.VaultID, 10) + "](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:vault/" + strconv.FormatInt(inc.VaultID, 10) + ") | `" +
 				inc.Target + "` | `" + inc.Method + "` | `" +
 				strconv.FormatInt(inc.AmountUgnot, 10) + "` | **" + string(inc.Verdict) + "** | " +
 				inc.Reason + " |\n")
@@ -422,12 +422,12 @@ func renderVaultDetail(vaultID int64) string {
 		}
 	}
 	if target == nil {
-		return "# Vault Not Found\n\nReturn to [Overview Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel)"
+		return "# Vault Not Found\n\nReturn to [Overview Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel)"
 	}
 
 	var sb strings.Builder
 	sb.WriteString("# Vault #" + strconv.FormatInt(target.ID, 10) + ": " + target.Name + "\n\n")
-	sb.WriteString("[← Back to Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel) · [View All Incidents](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel:incidents)\n\n")
+	sb.WriteString("[← Back to Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel) · [View All Incidents](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel:incidents)\n\n")
 
 	if target.Tracker.CircuitOpen {
 		sb.WriteString("> **ALERT — CIRCUIT BREAKER IS OPEN (AGENT FROZEN)**  \n")
@@ -454,7 +454,7 @@ func renderVaultDetail(vaultID int64) string {
 func renderIncidentsPage() string {
 	var sb strings.Builder
 	sb.WriteString("# GnoSentinel — Immutable AI Audit & Hallucination Log\n\n")
-	sb.WriteString("[← Back to Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/sentinel)\n\n")
+	sb.WriteString("[← Back to Dashboard](/r/g148uy05etg6p3p4nekr53uf66e53z040ztch3dd/v2/sentinel)\n\n")
 
 	if len(auditLog) == 0 {
 		sb.WriteString("_Audit log is currently clean._\n")
