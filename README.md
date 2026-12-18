@@ -1,4 +1,4 @@
-# GnoSentinel — Composable AI Agent Firewall & Circuit-Breaker for Gno.land
+# TavernSentinel — Composable AI Agent Firewall & Circuit-Breaker for Gno.land
 
 > **Zero-Dependency On-Chain Guardrails, Rolling Velocity Limits & Automatic Circuit-Breaker for MCP AI Agents, Session Keys, and Autonomous DAO Treasuries.**
 
